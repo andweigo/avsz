@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aswang vs Zombies</title>
+<meta name="claude:search" content="A poster-style page for Aswang vs Zombies, a top-down action game of Filipino horror set in Barangay San Roque. Huge headlines, fiesta bunting, the four aswang forms, the neighbours and common questions, with a link to play in the browser.">
+<link rel="icon" href="img/hero.png">
+<link rel="preload" href="fonts/big-900.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Big;font-weight:900;font-display:swap;src:url(fonts/big-900.woff2) format("woff2")}
+@font-face{font-family:Atk;font-weight:400;font-display:swap;src:url(fonts/atk-400.woff2) format("woff2")}
+@font-face{font-family:Atk;font-weight:700;font-display:swap;src:url(fonts/atk-700.woff2) format("woff2")}
+:root{--sky:#F2C14E;--ink:#1F0A10;--red:#B3101F;--night:#1B1638;--night2:#27204D;--paper:#FFF3D1}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--sky);color:var(--ink);font:400 clamp(1rem,.95rem + .25vw,1.125rem)/1.6 Atk,system-ui,sans-serif}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.wrap{max-width:1280px;margin:auto;padding:0 clamp(16px,4vw,48px)}
+h1,h2,h3{font-family:Big,Impact,sans-serif;font-weight:900;text-transform:uppercase;line-height:.9;text-wrap:balance}
+h1{font-size:clamp(4.25rem,12vw,10.5rem);text-align:center;padding:24px 0 16px}
+h2{font-size:clamp(3.5rem,11vw,10rem);margin-bottom:24px}
+p{max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border:3px solid currentColor;font-weight:700;text-decoration:none;transition:transform .12s}
+.btn:hover{transform:translate(-3px,-3px)}
+.go{background:var(--red);border-color:var(--red);color:var(--paper);box-shadow:6px 6px 0 var(--ink)}
+header{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--paper)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+header b{font:900 1.5rem/1 Big,Impact,sans-serif;text-transform:uppercase;margin-right:auto}
+header nav{display:flex;gap:24px}header nav a{padding:10px 0;text-decoration:none}
+header .btn{min-height:44px;padding:0 20px;border-width:2px}
+.bunting{height:40px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='40'%3E%3Cpath d='M0 0H144V4H0Z' fill='%231F0A10'/%3E%3Cpath d='M2 4h44L24 40Z' fill='%23B3101F'/%3E%3Cpath d='M50 4h44L72 40Z' fill='%231B1638'/%3E%3Cpath d='M98 4h44l-22 36Z' fill='%23FFF3D1'/%3E%3C/svg%3E") repeat-x}
+.intro{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;padding-bottom:32px}
+.intro p{font-size:1.25rem;max-width:44ch}
+.cover{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--ink);border:6px solid var(--ink);box-shadow:12px 12px 0 var(--ink)}
+.hero{padding-bottom:clamp(64px,8vw,128px)}
+section{padding:clamp(64px,8vw,128px) 0}
+.night{background:var(--night);color:var(--paper)}
+.night h2 em{font-style:normal;color:var(--sky)}
+.split{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center}
+.split+.split{margin-top:64px}.split.flip>img{order:-1}
+.split p+p{margin-top:16px}
+.shot{width:100%;border:4px solid var(--ink);border-radius:16px}
+.night .shot{border-color:var(--paper)}
+.forms{background:var(--ink);color:var(--paper)}
+.form{border-top:6px solid var(--c);padding:24px 0 64px}
+.form h3{font-size:clamp(3rem,13.5vw,11.5rem);color:var(--c);overflow-wrap:anywhere;margin-bottom:24px}
+.form h3 span{font-size:.35em;vertical-align:top}
+.form .row{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:start}
+.form:nth-of-type(even) h3{text-align:right}.form:nth-of-type(even) .row{grid-template-columns:5fr 7fr}.form:nth-of-type(even) .shot{order:2}
+.form .shot{border-color:var(--c)}
+.form p{font-size:1.5rem;line-height:1.4}
+.curse{background:var(--red);color:var(--paper);padding:clamp(24px,5vw,64px)}.curse h2{font-size:clamp(2.75rem,8vw,7rem)}
+.gate{background:var(--paper)}
+.people{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(144px,1fr));margin:48px 0;background:repeating-linear-gradient(90deg,transparent 0 45px,rgba(31,10,16,.14) 45px 53px);border-block:10px solid var(--ink)}
+.people li{padding:24px 8px;text-align:center}
+.people img{width:128px;margin:auto;image-rendering:pixelated}
+.people h3{font-size:2rem;margin:8px 0;background:var(--paper)}
+.people p{font-size:.875rem;line-height:1.4;background:var(--paper);margin:auto}
+details{border-bottom:3px solid var(--ink)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-weight:700;font-size:1.25rem}
+summary::after{content:"+"}details[open] summary::after{content:"\2212"}
+details p{padding-bottom:20px}
+.end{text-align:center}.end h2{font-size:clamp(5rem,24vw,19rem);color:var(--sky);margin:0}
+.end p{margin:8px auto 32px;font-size:1.25rem}
+footer{background:var(--ink);color:var(--paper);padding:32px 0}
+@media (max-width:860px){
+header nav{display:none}header b{font-size:1.25rem}header .btn{white-space:nowrap;padding:0 14px}
+.split,.form .row{grid-template-columns:1fr;gap:24px}
+.split.flip>img,.form:nth-of-type(even) .shot{order:0}
+.form:nth-of-type(even) h3{text-align:left}
+.intro .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><b>Aswang vs Zombies</b>
+<nav aria-label="Sections"><a href="#story">Story</a><a href="#forms">Forms</a><a href="#neighbours">Neighbours</a><a href="#faq">Questions</a></nav>
+<a class="btn " href="https://andweigo.itch.io/aswang-vs-zombies" target="_blank" rel="noopener">Play free</a></div></header>
+<main>
+<div class="bunting" aria-hidden="true"></div>
+<div class="wrap hero">
+<h1>Hold the gate.</h1>
+<div class="intro"><p>Barangay San Roque needs you tonight. A free top-down action game of Filipino horror.</p><a class="btn go" href="https://andweigo.itch.io/aswang-vs-zombies" target="_blank" rel="noopener">Play in your browser</a></div>
+<video class="cover" controls playsinline preload="none" poster="img/cover.webp" width="1280" height="720" aria-label="45 second teaser with sound"><source src="teaser.mp4" type="video/mp4"><a href="teaser.mp4">Watch the teaser</a></video>
+</div>
+<section id="story" class="night"><div class="wrap">
+<div class="split"><div><h2>Never <em>bleed.</em></h2><p>You are 16, with aswang blood. You were told never to bleed and never to fight.</p><p>Then an ambulance from a secret facility crashed and brought the outbreak to your barangay.</p></div><img src="img/m-itak.webp" width="1560" height="720" alt="The boy swings the itak at the infected on a rainy night at the compound gate" class="shot" loading="lazy"></div>
+<div class="split flip"><div><h2>Take the itak.</h2><p>Your grandfather's blade is yours now. Cut through the infected and finish with moves like the Starlight Cross-Slash.</p><p>The trail leads from the barangay into the facility the ambulance came from.</p></div><img src="img/lab.webp" width="1280" height="720" alt="A fight inside the blue-tiled facility" class="shot" loading="lazy"></div>
+</div></section>
+<section id="forms" class="forms"><div class="wrap"><h2>Four forms in your blood</h2><p style="margin-bottom:64px">You unlock them one at a time, and each brings its own skills.</p><article class="form" style="--c:#46e6f5"><h3><span>1</span> Tiktik</h3><div class="row"><img src="img/c-tiktik.webp" width="960" height="600" alt="Tiktik form in a fight" class="shot" loading="lazy"><p>Strike while the compound gate holds.</p></div></article><article class="form" style="--c:#ff9a2e"><h3><span>2</span> Sigbin</h3><div class="row"><img src="img/c-sigbin.webp" width="960" height="600" alt="Sigbin form in a fight" class="shot" loading="lazy"><p>A howl that splits the floor and reaches the whole pack.</p></div></article><article class="form" style="--c:#c99bff"><h3><span>3</span> Manananggal</h3><div class="row"><img src="img/c-manananggal.webp" width="960" height="600" alt="Manananggal form in a fight" class="shot" loading="lazy"><p>A ring of wind that sweeps the yard.</p></div></article><article class="form" style="--c:#ff6b72"><h3><span>4</span> Busaw</h3><div class="row"><img src="img/c-busaw.webp" width="960" height="600" alt="Busaw form in a fight" class="shot" loading="lazy"><p>A wide red arc for when you are surrounded.</p></div></article><div class="curse"><h2>Power has a price.</h2><p>Every use feeds the voices of your ancestors. Let them get too loud and you lose control.</p></div></div></section>
+<section id="neighbours" class="gate"><div class="wrap">
+<div class="split"><div><h2>Nobody stays outside.</h2><p>Neighbours call for help across the stage. Reach them and get them behind the gate.</p></div><img src="img/rescue.webp" width="1280" height="720" alt="A neighbour being rescued in the street beside a bus" class="shot" loading="lazy"></div>
+<ul class="people"><li><img src="img/lolo.png" width="190" height="170" alt="" loading="lazy"><h3>Lolo Andoy</h3><p>Grandfather, the voice of the itak</p></li><li><img src="img/ramon.png" width="190" height="170" alt="" loading="lazy"><h3>Kapitan Ramon</h3><p>Keeper of the ledger</p></li><li><img src="img/joy.png" width="190" height="170" alt="" loading="lazy"><h3>Ate Joy</h3><p>Lookout, rings the bell</p></li><li><img src="img/nena.png" width="190" height="170" alt="" loading="lazy"><h3>Aling Nena</h3><p>Medic at the sari-sari store</p></li><li><img src="img/rudy.png" width="190" height="170" alt="" loading="lazy"><h3>Mang Rudy</h3><p>Tanod with his batuta</p></li><li><img src="img/nini.png" width="190" height="170" alt="" loading="lazy"><h3>Nini</h3><p>Mang Rudy's granddaughter, 7</p></li><li><img src="img/jun.png" width="190" height="170" alt="" loading="lazy"><h3>Kuya Jun</h3><p>Spotter with flares</p></li></ul>
+</div></section>
+<section id="faq"><div class="wrap"><h2>Before you play</h2><details><summary>Is it free?</summary><p>Yes. It is free to play on itch.io.</p></details><details><summary>Do I need to install anything?</summary><p>No. It runs in your web browser.</p></details><details><summary>Can I play on a phone?</summary><p>Yes. It has on-screen touch controls.</p></details><details><summary>How long is the story?</summary><p>There are 15 stages with bosses, and a choice late in the game that decides the ending.</p></details><details><summary>What is the Blood Curse?</summary><p>Using your aswang power feeds the voices of your ancestors. If they get too loud, you lose control.</p></details></div></section>
+<section class="end night"><div class="wrap"><h2>Tulong!</h2><p>Someone at the gate is calling for help.</p><a class="btn go" href="https://andweigo.itch.io/aswang-vs-zombies" target="_blank" rel="noopener">Play Aswang vs Zombies</a></div></section>
+</main>
+<footer><div class="wrap">Made with Godot by <a href="https://andweigo.github.io/portfolio/" target="_blank" rel="noopener">Andrei Obligar</a>.</div></footer>
+</body></html>
